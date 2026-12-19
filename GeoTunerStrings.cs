@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 
 namespace AdjustableGeoTuner
 {
@@ -65,7 +66,6 @@ namespace AdjustableGeoTuner
             if (!registered)
             {
                 LocString.CreateLocStringKeys(typeof(STRINGS), "");
-                Localization.RegisterForTranslation(typeof(STRINGS));
                 registered = true;
             }
 
@@ -106,11 +106,44 @@ namespace AdjustableGeoTuner
 
             if (poPath != null)
             {
-                Dictionary<string, string> translated = Localization.LoadStringsFile(poPath, false);
-                if (translated != null && translated.Count > 0)
+                Dictionary<string, string> loadedStrings = Localization.LoadStringsFile(poPath, false);
+                if (loadedStrings != null && loadedStrings.Count > 0)
                 {
-                    Localization.OverloadStrings(translated);
+                    Localization.OverloadStrings(loadedStrings);
+                    foreach (KeyValuePair<string, string> pair in loadedStrings)
+                    {
+                        if (!string.IsNullOrEmpty(pair.Key) && pair.Value != null)
+                        {
+                            Strings.Add(pair.Key, pair.Value);
+                        }
+                    }
+                    ApplyTranslationsToLocStrings(typeof(STRINGS), loadedStrings);
+                    Debug.Log($"[AdjustableGeoTuner] Loaded {loadedStrings.Count} translations from {poPath}");
                 }
+            }
+        }
+
+        private static void ApplyTranslationsToLocStrings(Type rootType, Dictionary<string, string> loadedStrings)
+        {
+            FieldInfo[] fields = rootType.GetFields(BindingFlags.Public | BindingFlags.Static);
+            for (int i = 0; i < fields.Length; i++)
+            {
+                FieldInfo field = fields[i];
+                if (field.FieldType == typeof(LocString))
+                {
+                    if (field.GetValue(null) is LocString current &&
+                        !string.IsNullOrEmpty(current.key.String) &&
+                        loadedStrings.TryGetValue(current.key.String, out string translated))
+                    {
+                        field.SetValue(null, new LocString(translated, current.key.String));
+                    }
+                }
+            }
+
+            Type[] nestedTypes = rootType.GetNestedTypes(BindingFlags.Public);
+            for (int i = 0; i < nestedTypes.Length; i++)
+            {
+                ApplyTranslationsToLocStrings(nestedTypes[i], loadedStrings);
             }
         }
     }

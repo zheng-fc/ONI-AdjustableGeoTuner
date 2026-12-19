@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
 using HarmonyLib;
 using KMod;
 using PeterHan.PLib.Core;
@@ -10,23 +12,29 @@ namespace AdjustableGeoTuner
 {
     public sealed class Mod : UserMod2
     {
+        internal static string ModDirectory { get; private set; }
+
         public override void OnLoad(Harmony harmony)
         {
             base.OnLoad(harmony);
 
+            ModDirectory = !string.IsNullOrEmpty(path)
+                ? path
+                : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+
             PUtil.InitLibrary(false);
             new POptions().RegisterOptions(this, typeof(GeoTunerOptions));
 
-            GeoTunerStrings.RegisterAllStrings();
+            GeoTunerStrings.RegisterAndLoadTranslations(ModDirectory);
         }
     }
 
-    [HarmonyPatch(typeof(GeneratedBuildings), nameof(GeneratedBuildings.LoadGeneratedBuildings))]
-    internal static class Patch_GeneratedBuildings_LoadGeneratedBuildings
+    [HarmonyPatch(typeof(Localization), nameof(Localization.Initialize))]
+    internal static class Patch_Localization_Initialize
     {
-        private static void Prefix()
+        private static void Postfix()
         {
-            GeoTunerStrings.RegisterAllStrings();
+            GeoTunerStrings.RegisterAndLoadTranslations(Mod.ModDirectory);
         }
     }
 

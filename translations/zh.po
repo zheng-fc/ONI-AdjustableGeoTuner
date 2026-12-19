@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AdjustableGeoTuner 1.1.0\n"
+"POT-Creation-Date: 2026-04-01 00:00+0000\n"
+"PO-Revision-Date: 2026-04-01 00:00+0000\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Application: Oxygen Not Included\n"
+
+#. STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE
+msgctxt "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE"
+msgid "Geotuning Level"
+msgstr "地质调谐等级"
+
+#. STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.UNITS
+msgctxt "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.UNITS"
+msgid " Lv"
+msgstr " 级"
+
+#. STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP
+msgctxt "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP"
+msgid "Set the geotuning level provided by this Geotuner (1-5). A single Geotuner can fully tune a target geyser."
+msgstr "设置单台地质调谐仪提供的调谐等级（1~5 级），单台即可让目标喷孔达到满级调谐。"
+
+#. STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP_FORMAT
+msgctxt "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP_FORMAT"
+msgid "Current Geotuning Level: <b>Lv {0}</b> (equivalent to {0} vanilla Geotuners)\n• Material Consumption Multiplier: <b>{1}×</b>\n• Active Power Draw: <b>{2:F0} W</b>\n(If other Geotuners target the same geyser, total level is automatically capped at 5)"
+msgstr "当前单台调谐等级：<b>{0} 级</b>（等效于 {0} 台原版地质调谐仪）\n• 单次耗材倍率：<b>{1}×</b>\n• 工作耗电功率：<b>{2:F0} W</b>\n（若同一喷孔已有其他调谐仪，总等级上限自动限制为 5 级）"
+
+#. STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.CATEGORY_TUNING
+msgctxt "STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.CATEGORY_TUNING"
+msgid "Tuning Settings"
+msgstr "调谐设置"
+
+#. STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.CATEGORY_CONSUMPTION
+msgctxt "STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.CATEGORY_CONSUMPTION"
+msgid "Consumption Rules"
+msgstr "消耗规则"
+
+#. STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.DEFAULT_TUNING_LEVEL.NAME
+msgctxt "STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.DEFAULT_TUNING_LEVEL.NAME"
+msgid "Default Geotuning Level"
+msgstr "新建调谐仪默认调谐等级"
+
+#. STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.DEFAULT_TUNING_LEVEL.TOOLTIP
+msgctxt "STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.DEFAULT_TUNING_LEVEL.TOOLTIP"
+msgid "Default geotuning level for newly built Geotuners (1-5, default 5 for full tuning with a single building).\nYou can still select any Geotuner in-game and adjust its slider freely."
+msgstr "新建造的地质调谐仪默认使用的调谐等级（1~5 级，默认 5 级，即单台直接满调谐）。\n建造后仍可在游戏内选中调谐仪自由拖动滑块调整。"
+
+#. STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.SCALE_MATERIAL_CONSUMPTION.NAME
+msgctxt "STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.SCALE_MATERIAL_CONSUMPTION.NAME"
+msgid "Scale Material Consumption with Level"
+msgstr "按调谐等级等比消耗耗材"
+
+#. STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.SCALE_MATERIAL_CONSUMPTION.TOOLTIP
+msgctxt "STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.SCALE_MATERIAL_CONSUMPTION.TOOLTIP"
+msgid "Enabled (default): A Level N Geotuner consumes N× consumable materials (matching N vanilla Geotuners while saving space and construction).\nDisabled: Always consumes 1× materials regardless of tuning level."
+msgstr "开启（默认）：单台 N 级调谐消耗 N 倍实验材料（与建造 N 台原版调谐仪总耗材一致，仅省去重复建造与占地）。\n关闭：无论设定几级调谐，均只消耗 1 台份实验材料。"
+
+#. STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.SCALE_POWER_CONSUMPTION.NAME
+msgctxt "STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.SCALE_POWER_CONSUMPTION.NAME"
+msgid "Scale Power Consumption with Level"
+msgstr "按调谐等级等比消耗电力"
+
+#. STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.SCALE_POWER_CONSUMPTION.TOOLTIP
+msgctxt "STRINGS.ADJUSTABLEGEOTUNER.OPTIONS.SCALE_POWER_CONSUMPTION.TOOLTIP"
+msgid "Enabled (default): Active power draw is 120 W × tuning level (600 W at Level 5, matching 5 vanilla Geotuners).\nDisabled: Always draws the vanilla 120 W regardless of tuning level."
+msgstr "开启（默认）：工作耗电量为 120 W × 调谐等级（5 级为 600 W，与 5 台原版总耗电一致）。\n关闭：无论设定几级调谐，耗电量固定为原版 120 W。"

@@ -79,9 +79,9 @@ namespace AdjustableGeoTuner
 
         // ====== ISingleSliderControl 实现 ======
 
-        public string SliderTitleKey => GeoTunerStrings.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE_KEY;
+        public string SliderTitleKey => GeoTunerStrings.SLIDER_TITLE_KEY;
 
-        public string SliderUnits => GeoTunerStrings.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.UNITS;
+        public string SliderUnits => STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.UNITS;
 
         public int SliderDecimalPlaces(int index) => 0;
 
@@ -98,7 +98,7 @@ namespace AdjustableGeoTuner
             RefreshOpenSideScreens(snapSlider: TuningLevel != requested);
         }
 
-        public string GetSliderTooltipKey(int index) => GeoTunerStrings.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP_KEY;
+        public string GetSliderTooltipKey(int index) => GeoTunerStrings.SLIDER_TOOLTIP_KEY;
 
         public string GetSliderTooltip(int index)
         {
@@ -110,7 +110,7 @@ namespace AdjustableGeoTuner
             float watts = BaseGeoTunerWatts * (scalePwr ? level : 1);
 
             return string.Format(
-                GeoTunerStrings.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP_FORMAT,
+                (string)STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP_FORMAT,
                 level,
                 matMult,
                 watts);

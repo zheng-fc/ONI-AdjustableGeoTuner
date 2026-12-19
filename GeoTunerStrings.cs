@@ -1,6 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+
 namespace AdjustableGeoTuner
 {
-    public static class GeoTunerStrings
+    public static class STRINGS
     {
         public static class UI
         {
@@ -8,22 +12,106 @@ namespace AdjustableGeoTuner
             {
                 public static class ADJUSTABLE_GEOTUNER
                 {
-                    public const string TITLE_KEY = "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE";
-                    public const string TOOLTIP_KEY = "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP";
-
-                    public const string TITLE = "地质调谐等级";
-                    public const string UNITS = " 级";
-                    public const string TOOLTIP = "设置单台地质调谐仪提供的调谐等级（1~5 级），单台即可让目标喷孔达到满级调谐。";
-                    public const string TOOLTIP_FORMAT =
-                        "当前单台调谐等级：<b>{0} 级</b>（等效于 {0} 台原版地质调谐仪）\n• 单次耗材倍率：<b>{1}×</b>\n• 工作耗电功率：<b>{2:F0} W</b>\n（若同一喷孔已有其他调谐仪，总等级上限自动限制为 5 级）";
+                    public static LocString TITLE = "Geotuning Level";
+                    public static LocString UNITS = " Lv";
+                    public static LocString TOOLTIP =
+                        "Set the geotuning level provided by this Geotuner (1-5). A single Geotuner can fully tune a target geyser.";
+                    public static LocString TOOLTIP_FORMAT =
+                        "Current Geotuning Level: <b>Lv {0}</b> (equivalent to {0} vanilla Geotuners)\n• Material Consumption Multiplier: <b>{1}×</b>\n• Active Power Draw: <b>{2:F0} W</b>\n(If other Geotuners target the same geyser, total level is automatically capped at 5)";
                 }
             }
         }
 
-        public static void RegisterAllStrings()
+        public static class ADJUSTABLEGEOTUNER
         {
-            Strings.Add(UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE_KEY, UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE);
-            Strings.Add(UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP_KEY, UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP);
+            public static class OPTIONS
+            {
+                public static LocString CATEGORY_TUNING = "Tuning Settings";
+                public static LocString CATEGORY_CONSUMPTION = "Consumption Rules";
+
+                public static class DEFAULT_TUNING_LEVEL
+                {
+                    public static LocString NAME = "Default Geotuning Level";
+                    public static LocString TOOLTIP =
+                        "Default geotuning level for newly built Geotuners (1-5, default 5 for full tuning with a single building).\nYou can still select any Geotuner in-game and adjust its slider freely.";
+                }
+
+                public static class SCALE_MATERIAL_CONSUMPTION
+                {
+                    public static LocString NAME = "Scale Material Consumption with Level";
+                    public static LocString TOOLTIP =
+                        "Enabled (default): A Level N Geotuner consumes N× consumable materials (matching N vanilla Geotuners while saving space and construction).\nDisabled: Always consumes 1× materials regardless of tuning level.";
+                }
+
+                public static class SCALE_POWER_CONSUMPTION
+                {
+                    public static LocString NAME = "Scale Power Consumption with Level";
+                    public static LocString TOOLTIP =
+                        "Enabled (default): Active power draw is 120 W × tuning level (600 W at Level 5, matching 5 vanilla Geotuners).\nDisabled: Always draws the vanilla 120 W regardless of tuning level.";
+                }
+            }
+        }
+    }
+
+    public static class GeoTunerStrings
+    {
+        public const string SLIDER_TITLE_KEY = "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE";
+        public const string SLIDER_TOOLTIP_KEY = "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP";
+
+        private static bool registered;
+
+        public static void RegisterAndLoadTranslations(string modDir)
+        {
+            if (!registered)
+            {
+                LocString.CreateLocStringKeys(typeof(STRINGS), "");
+                Localization.RegisterForTranslation(typeof(STRINGS));
+                registered = true;
+            }
+
+            if (string.IsNullOrEmpty(modDir))
+            {
+                return;
+            }
+
+            Localization.Locale locale = Localization.GetLocale();
+            if (locale == null)
+            {
+                return;
+            }
+
+            string translationsDir = Path.Combine(modDir, "translations");
+            string poPath = null;
+
+            if (!string.IsNullOrEmpty(locale.Code))
+            {
+                string exactPath = Path.Combine(translationsDir, locale.Code + ".po");
+                if (File.Exists(exactPath))
+                {
+                    poPath = exactPath;
+                }
+            }
+
+            if (poPath == null &&
+                (locale.Lang == Localization.Language.Chinese ||
+                 (!string.IsNullOrEmpty(locale.Code) &&
+                  locale.Code.StartsWith("zh", StringComparison.OrdinalIgnoreCase))))
+            {
+                string zhPath = Path.Combine(translationsDir, "zh.po");
+                if (File.Exists(zhPath))
+                {
+                    poPath = zhPath;
+                }
+            }
+
+            if (poPath != null)
+            {
+                Dictionary<string, string> translated = Localization.LoadStringsFile(poPath, false);
+                if (translated != null && translated.Count > 0)
+                {
+                    Localization.OverloadStrings(translated);
+                }
+            }
         }
     }
 }

@@ -56,17 +56,17 @@ namespace AdjustableGeoTuner
 
     public static class GeoTunerStrings
     {
-        public const string SLIDER_TITLE_KEY = "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE";
-        public const string SLIDER_TOOLTIP_KEY = "STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP";
+        public const string SLIDER_TITLE_KEY = "AdjustableGeoTuner.STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TITLE";
+        public const string SLIDER_TOOLTIP_KEY = "AdjustableGeoTuner.STRINGS.UI.UISIDESCREENS.ADJUSTABLE_GEOTUNER.TOOLTIP";
 
-        private static bool registered;
+        private static bool keysRegistered;
 
         public static void RegisterAndLoadTranslations(string modDir)
         {
-            if (!registered)
+            if (!keysRegistered)
             {
-                LocString.CreateLocStringKeys(typeof(STRINGS), "");
-                registered = true;
+                Localization.RegisterForTranslation(typeof(STRINGS));
+                keysRegistered = true;
             }
 
             if (string.IsNullOrEmpty(modDir))
@@ -110,40 +110,30 @@ namespace AdjustableGeoTuner
                 if (loadedStrings != null && loadedStrings.Count > 0)
                 {
                     Localization.OverloadStrings(loadedStrings);
-                    foreach (KeyValuePair<string, string> pair in loadedStrings)
-                    {
-                        if (!string.IsNullOrEmpty(pair.Key) && pair.Value != null)
-                        {
-                            Strings.Add(pair.Key, pair.Value);
-                        }
-                    }
-                    ApplyTranslationsToLocStrings(typeof(STRINGS), loadedStrings);
+                    RewriteStrings(typeof(STRINGS));
                     Debug.Log($"[AdjustableGeoTuner] Loaded {loadedStrings.Count} translations from {poPath}");
                 }
             }
         }
 
-        private static void ApplyTranslationsToLocStrings(Type rootType, Dictionary<string, string> loadedStrings)
+        private static void RewriteStrings(Type rootType)
         {
             FieldInfo[] fields = rootType.GetFields(BindingFlags.Public | BindingFlags.Static);
             for (int i = 0; i < fields.Length; i++)
             {
                 FieldInfo field = fields[i];
-                if (field.FieldType == typeof(LocString))
+                if (field.FieldType == typeof(LocString) &&
+                    field.GetValue(null) is LocString loc &&
+                    !string.IsNullOrEmpty(loc.key.String))
                 {
-                    if (field.GetValue(null) is LocString current &&
-                        !string.IsNullOrEmpty(current.key.String) &&
-                        loadedStrings.TryGetValue(current.key.String, out string translated))
-                    {
-                        field.SetValue(null, new LocString(translated, current.key.String));
-                    }
+                    Strings.Add(loc.key.String, loc.text);
                 }
             }
 
             Type[] nestedTypes = rootType.GetNestedTypes(BindingFlags.Public);
             for (int i = 0; i < nestedTypes.Length; i++)
             {
-                ApplyTranslationsToLocStrings(nestedTypes[i], loadedStrings);
+                RewriteStrings(nestedTypes[i]);
             }
         }
     }

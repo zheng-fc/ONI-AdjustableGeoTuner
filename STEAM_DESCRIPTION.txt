@@ -1,0 +1,52 @@
+[h1]Adjustable GeoTuner | 可调等级地质调谐仪[/h1]
+
+[quote][b]【Powered by AI / AI 开发制作声明】[/b]
+本 Mod 的代码设计、程序实现、文档说明及封面插图均由 AI（人工智能）辅助开发制作，并经由人类作者整理与游戏内验证。特此透明告知，欢迎各位玩家放心体验并在评论区反馈任何问题或建议！[/quote]
+
+每开发一个喷孔就要塞 5 台地质调谐仪，既占实验室空间又让复制人跑断腿？
+本 Mod 允许在游戏内自由设置单台[b]地质调谐仪（GeoTuner）[/b]的调谐等级（[b]1 ~ 5 级[/b]，默认 [b]5 级[/b]），[b]一台即可让目标喷孔直接达到最大 5/5 级调谐[/b]！
+
+[hr][/hr]
+[h2]核心功能[/h2]
+
+[b]1. 单台 1 ~ 5 级自由调节（实时生效）[/b]
+[list]
+[*]选中地质调谐仪后，右侧面板直接提供原生[b]「地质调谐等级」[/b]滑块与输入框（1 ~ 5 级），支持[b]复制设置[/b]。
+[*]单台设为 N 级时，提供的喷发产量与温度加成完全等同于 N 台原版调谐仪，复制人只需操作[b]一台机器一次[/b]。
+[*]调谐期间随时调整滑块立即生效；若调低等级，机器内多余的实验耗材会自动退回地面，绝不浪费。
+[*][b]智能防溢出[/b]：同一喷孔若已被其他调谐仪占用部分等级，新指向的调谐仪会自动限制在剩余上限内，确保总等级严格 ≤ 5/5。
+[*][b]旧存档友好[/b]：旧存档中已指向同一喷孔的多台原版调谐仪自动保持 1 级，绝不冲突或超限。
+[/list]
+
+[b]2. 模组选项自定义消耗与平衡规则[/b]
+主界面点击 [b]模组 → 本 Mod 右侧「选项」[/b] 可自定义：
+[list]
+[*][b]新建调谐仪默认调谐等级[/b]：1 ~ 5 级（默认 5 级）。
+[*][b]按调谐等级等比消耗耗材[/b]（默认开启）：开启时 5 级消耗 5 倍实验材料（与原版 5 台总耗材一致，仅省去重复建造与占地）；关闭则固定 1 份耗材。
+[*][b]按调谐等级等比消耗电力[/b]（默认开启）：开启时功率为 120 W × 等级（5 级 600 W）；关闭则固定 120 W。
+[/list]
+
+[hr][/hr]
+[h2]兼容性[/h2]
+[list]
+[*]兼容《缺氧》本体及所有 DLC。
+[*]不新增建筑，无需任何前置依赖 Mod，可随时安全加入或移出存档。
+[/list]
+
+[hr][/hr]
+[h2]开源源码 / Source Code[/h2]
+本 Mod 已完全开源，欢迎查阅源码、提交 Issue 或 PR：
+[url=https://github.com/zheng-fc/ONI-AdjustableGeoTuner]https://github.com/zheng-fc/ONI-AdjustableGeoTuner[/url]
+
+[hr][/hr]
+[h1]English Description[/h1]
+[quote][b][Powered by AI / Code by AI][/b] This mod's code, description, and cover artwork were developed and generated with AI assistance, and tested/verified by the author. Feedback and bug reports are welcome![/quote]
+
+Allows customizing the tuning level ([b]1–5[/b], default [b]5[/b]) of each [b]GeoTuner[/b] in-game so [b]one single GeoTuner can reach max 5/5 amplification[/b] on a geyser!
+
+[list]
+[*][b]In-Game Slider[/b]: Live level adjustment (1–5) with Copy Settings, automatic ≤ 5/5 cap across multiple tuners, and automatic material refund when lowering level.
+[*][b]Vanilla-Balanced Options[/b]: Configure default tuning level and toggle proportional material (`N×`) & power (`120 W × N`) scaling in Mod Options (both enabled by default).
+[*][b]Standalone & Save-Safe[/b]: No dependencies required; safe for existing saves.
+[*][b]Open Source[/b]: [url=https://github.com/zheng-fc/ONI-AdjustableGeoTuner]GitHub Repository[/url]
+[/list]
